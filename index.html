@@ -1,0 +1,147 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ジャニー メリー ジュリー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TITLE -->
+  <div id="titleScreen" class="screen active">
+
+    <img
+      src="title.png"
+      alt="ジャニー メリー ジュリー"
+      id="titleImage"
+      class="titleImage"
+    >
+
+    <p class="subtitle">
+      ジャニー、メリー、ジュリー。<br>
+      揃うと何かが起きる。
+    </p>
+
+    <p class="fictionNote">
+      ※ゲームに登場するキャラクター・名称は架空のものであり、
+      実在の人物・団体とは関係ありません。
+    </p>
+
+    <button id="startBtn">
+      タップしてスタート
+    </button>
+
+  </div>
+
+  <!-- GAME -->
+  <div id="gameScreen" class="screen">
+
+    <div id="movingBg"></div>
+
+    <button id="backTitleBtn">
+      タイトルへ戻る
+    </button>
+
+    <div class="topBar">
+
+      <div class="statusBox">
+        <span class="label">残り時間</span>
+        <span id="timer">90</span>
+      </div>
+
+      <div class="statusBox">
+        <span class="label">得点</span>
+        <span id="score">0</span>
+      </div>
+
+    </div>
+
+    <div id="slotArea">
+
+      <div class="reelWindow">
+        <div class="reel" id="reel1"></div>
+      </div>
+
+      <div class="reelWindow">
+        <div class="reel" id="reel2"></div>
+      </div>
+
+      <div class="reelWindow">
+        <div class="reel" id="reel3"></div>
+      </div>
+
+    </div>
+
+    <div id="comboText"></div>
+
+    <div class="buttonArea">
+      <button id="spinBtn">
+        スロット回転
+      </button>
+    </div>
+
+    <div id="bonusFlash">
+
+      <div class="bonusMain">
+        ジャニー<br>
+        メリー<br>
+        ジュリー
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultScreen" class="screen">
+
+    <h2 id="rank">
+      LUCKY
+    </h2>
+
+    <div id="rankStars">
+      ☆☆★
+    </div>
+
+    <p id="scoreSummary">
+      スコア 0
+    </p>
+
+    <div id="finalScore">
+      0
+    </div>
+
+    <div class="resultButtons">
+
+      <button id="shareBtn">
+        Xでシェア
+      </button>
+
+      <button id="retryBtn">
+        もう1回遊ぶ
+      </button>
+
+      <button id="homeBtn">
+        カバゲーセンへ
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<audio id="verseBgm" src="verse.mp3" loop></audio>
+<audio id="chorusBgm" src="chorus.mp3"></audio>
+
+<audio id="comboSe" src="combo.mp3"></audio>
+<audio id="bonusSe" src="bonus.mp3"></audio>
+<audio id="badSe" src="bad.mp3"></audio>
+
+<script src="game.js"></script>
+</body>
+</html>
