@@ -1,0 +1,532 @@
+/* style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#fff;
+  color:#111;
+  font-family:'DotGothic16', monospace;
+  overflow:hidden;
+  touch-action:manipulation;
+}
+
+#app{
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.screen{
+  display:none;
+
+  width:100%;
+  max-width:480px;
+  height:100%;
+
+  padding:20px;
+
+  position:relative;
+
+  background:#fff;
+
+  overflow:hidden;
+}
+
+.screen.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* TITLE */
+
+.titleImage{
+  width:min(86vw, 390px);
+
+  max-height:42vh;
+
+  object-fit:contain;
+
+  margin-top:48px;
+
+  image-rendering:pixelated;
+
+  cursor:pointer;
+}
+
+.subtitle{
+  font-size:17px;
+  line-height:1.7;
+
+  text-align:center;
+
+  color:#111;
+
+  margin:24px 0 16px;
+}
+
+.fictionNote{
+  font-size:12px;
+  line-height:1.5;
+
+  text-align:center;
+
+  color:#555;
+
+  margin:0 12px 28px;
+}
+
+/* BUTTON */
+
+button{
+  border:4px solid #111;
+
+  background:#fff;
+  color:#111;
+
+  padding:14px 20px;
+
+  font-size:20px;
+
+  border-radius:0;
+
+  font-family:'DotGothic16', monospace;
+
+  box-shadow:5px 5px 0 #111;
+}
+
+button:active{
+  transform:translate(3px,3px);
+
+  box-shadow:2px 2px 0 #111;
+}
+
+/* TOP BAR */
+
+.topBar{
+  width:100%;
+
+  display:flex;
+
+  justify-content:flex-start;
+
+  gap:18px;
+
+  margin-top:8px;
+  margin-bottom:10px;
+
+  color:#111;
+
+  z-index:2;
+
+  padding-right:120px;
+}
+
+.statusBox{
+  display:flex;
+  flex-direction:column;
+
+  align-items:flex-start;
+
+  gap:2px;
+}
+
+.label{
+  font-size:13px;
+}
+
+#timer,
+#score{
+  font-size:28px;
+  font-weight:bold;
+}
+
+/* BACK BUTTON */
+
+#backTitleBtn{
+  position:absolute;
+
+  top:16px;
+  right:16px;
+
+  z-index:20;
+
+  font-size:13px;
+
+  padding:8px 10px;
+
+  background:#fff;
+  color:#111;
+
+  box-shadow:3px 3px 0 #111;
+}
+
+/* BG */
+
+#movingBg{
+  position:absolute;
+  inset:0;
+
+  z-index:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+}
+
+.bgSymbol{
+  position:absolute;
+
+  color:#999;
+
+  font-size:34px;
+  font-weight:bold;
+
+  opacity:0.18;
+
+  transition:
+    color 0.4s,
+    opacity 0.4s;
+}
+
+.bgSymbol.bonus{
+  color:#e60012;
+
+  opacity:0.34;
+}
+
+.bgImage{
+  position:absolute;
+
+  width:92px;
+  height:92px;
+
+  object-fit:contain;
+
+  image-rendering:pixelated;
+
+  z-index:1;
+
+  opacity:0.95;
+}
+
+/* SLOT */
+
+#slotArea{
+  display:flex;
+
+  gap:12px;
+
+  justify-content:center;
+
+  margin-top:38px;
+
+  z-index:2;
+}
+
+.reelWindow{
+  width:120px;
+  height:180px;
+
+  overflow:hidden;
+
+  border:5px solid #111;
+
+  background:#fff;
+
+  position:relative;
+
+  z-index:2;
+}
+
+.reelWindow::after{
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  top:60px;
+
+  width:100%;
+  height:60px;
+
+  border-top:5px solid #111;
+  border-bottom:5px solid #111;
+
+  background:rgba(0,0,0,0.04);
+
+  pointer-events:none;
+}
+
+.reel{
+  position:absolute;
+
+  width:100%;
+
+  top:0;
+}
+
+.symbol{
+  width:100%;
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-bottom:2px solid #111;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  font-size:18px;
+
+  color:#111;
+
+  background:#fff;
+
+  transition:0.15s;
+}
+
+.symbol.hit{
+  font-size:28px;
+  font-weight:bold;
+
+  color:#e60012;
+
+  transform:scale(1.08);
+}
+
+/* COMBO */
+
+#comboText{
+  height:72px;
+
+  margin-top:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:34px;
+
+  color:#e60012;
+
+  font-weight:bold;
+
+  opacity:0;
+
+  transform:scale(0.85) rotate(-3deg);
+
+  transition:0.22s;
+
+  text-align:center;
+
+  z-index:3;
+}
+
+#comboText.show{
+  opacity:1;
+
+  transform:scale(1.12) rotate(-3deg);
+}
+
+/* SPIN BUTTON */
+
+.buttonArea{
+  position:absolute;
+
+  left:50%;
+
+  bottom:calc(46px + env(safe-area-inset-bottom));
+
+  transform:translateX(-50%);
+
+  width:100%;
+  max-width:320px;
+
+  z-index:5;
+}
+
+#spinBtn{
+  width:100%;
+}
+
+/* BONUS */
+
+#bonusFlash{
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(255,255,255,0.94);
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:50;
+
+  overflow:hidden;
+
+  pointer-events:none;
+}
+
+.bonusMain{
+  font-size:58px;
+
+  line-height:1.25;
+
+  color:#e60012;
+
+  text-align:center;
+
+  font-weight:bold;
+
+  text-shadow:
+    3px 3px 0 #111,
+    6px 6px 0 #999,
+    10px 10px 0 #ddd;
+
+  animation:bonusPop 1.7s ease-out forwards;
+}
+
+@keyframes bonusPop{
+
+  0%{
+    opacity:0;
+
+    transform:scale(0.15) translateY(50px);
+  }
+
+  25%{
+    opacity:1;
+
+    transform:scale(1.22) translateY(0);
+  }
+
+  55%{
+    opacity:1;
+
+    transform:scale(1.04);
+  }
+
+  100%{
+    opacity:0;
+
+    transform:scale(1.55);
+  }
+}
+
+/* RESULT */
+
+#rank{
+  margin-top:82px;
+
+  font-size:48px;
+
+  text-align:center;
+
+  color:#e60012;
+
+  font-weight:bold;
+
+  margin-bottom:6px;
+}
+
+#rankStars{
+  font-size:34px;
+
+  color:#e60012;
+
+  letter-spacing:8px;
+
+  margin-bottom:22px;
+}
+
+#scoreSummary{
+  font-size:18px;
+
+  margin-bottom:8px;
+}
+
+#finalScore{
+  font-size:72px;
+
+  color:#111;
+
+  margin-bottom:28px;
+}
+
+.resultButtons{
+  width:100%;
+  max-width:320px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:12px;
+}
+
+.resultButtons button{
+  width:100%;
+
+  font-size:18px;
+
+  padding:13px 16px;
+}
+
+/* SMALL HEIGHT */
+
+@media (max-height: 680px){
+
+  .titleImage{
+    margin-top:24px;
+
+    max-height:34vh;
+  }
+
+  #slotArea{
+    margin-top:22px;
+  }
+
+  .reelWindow{
+    height:168px;
+  }
+
+  #comboText{
+    height:58px;
+
+    margin-top:10px;
+  }
+
+  .buttonArea{
+    bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+
+  #rank{
+    margin-top:48px;
+  }
+
+  #finalScore{
+    font-size:58px;
+
+    margin-bottom:18px;
+  }
+
+  .resultButtons{
+    gap:9px;
+  }
+}
