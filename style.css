@@ -8,12 +8,24 @@
   padding:0;
 }
 
+html,
+body{
+  width:100%;
+  height:100%;
+}
+
 body{
   background:#fff;
   color:#111;
+
   font-family:'DotGothic16', monospace;
+
   overflow:hidden;
   touch-action:manipulation;
+
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
 }
 
 #app{
@@ -33,7 +45,10 @@ body{
   max-width:480px;
   height:100%;
 
-  padding:20px;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(20px, env(safe-area-inset-bottom));
 
   position:relative;
 
@@ -48,11 +63,12 @@ body{
   align-items:center;
 }
 
-/* TITLE */
+/* =========================
+   TITLE
+========================= */
 
 .titleImage{
   width:min(86vw, 390px);
-
   max-height:42vh;
 
   object-fit:contain;
@@ -65,77 +81,86 @@ body{
 }
 
 .subtitle{
+  margin:24px 0 16px;
+
   font-size:17px;
   line-height:1.7;
 
   text-align:center;
 
   color:#111;
-
-  margin:24px 0 16px;
 }
 
 .fictionNote{
+  margin:0 12px 28px;
+
   font-size:12px;
-  line-height:1.5;
+  line-height:1.6;
 
   text-align:center;
 
   color:#555;
-
-  margin:0 12px 28px;
 }
 
-/* BUTTON */
+/* =========================
+   COMMON BUTTON
+========================= */
 
 button{
   border:4px solid #111;
+  border-radius:0;
 
   background:#fff;
   color:#111;
 
   padding:14px 20px;
 
+  font-family:'DotGothic16', monospace;
   font-size:20px;
 
-  border-radius:0;
-
-  font-family:'DotGothic16', monospace;
-
   box-shadow:5px 5px 0 #111;
+
+  cursor:pointer;
+
+  touch-action:manipulation;
 }
 
-button:active{
-  transform:translate(3px,3px);
-
+button:active:not(:disabled){
+  transform:translate(3px, 3px);
   box-shadow:2px 2px 0 #111;
 }
 
-/* TOP BAR */
+button:disabled{
+  cursor:default;
+  opacity:.55;
+}
+
+/* =========================
+   GAME TOP BAR
+========================= */
 
 .topBar{
   width:100%;
 
   display:flex;
-
   justify-content:flex-start;
+  align-items:flex-start;
 
   gap:18px;
 
   margin-top:8px;
   margin-bottom:10px;
 
+  padding-right:120px;
+
   color:#111;
 
   z-index:2;
-
-  padding-right:120px;
 }
 
 .statusBox{
   display:flex;
   flex-direction:column;
-
   align-items:flex-start;
 
   gap:2px;
@@ -149,29 +174,34 @@ button:active{
 #score{
   font-size:28px;
   font-weight:bold;
+  line-height:1;
 }
 
-/* BACK BUTTON */
+/* =========================
+   BACK BUTTON
+========================= */
 
 #backTitleBtn{
   position:absolute;
 
-  top:16px;
+  top:max(16px, env(safe-area-inset-top));
   right:16px;
 
   z-index:20;
-
-  font-size:13px;
 
   padding:8px 10px;
 
   background:#fff;
   color:#111;
 
+  font-size:13px;
+
   box-shadow:3px 3px 0 #111;
 }
 
-/* BG */
+/* =========================
+   MOVING BACKGROUND
+========================= */
 
 #movingBg{
   position:absolute;
@@ -192,17 +222,16 @@ button:active{
   font-size:34px;
   font-weight:bold;
 
-  opacity:0.18;
+  opacity:.18;
 
   transition:
-    color 0.4s,
-    opacity 0.4s;
+    color .4s,
+    opacity .4s;
 }
 
 .bgSymbol.bonus{
   color:#e60012;
-
-  opacity:0.34;
+  opacity:.34;
 }
 
 .bgImage{
@@ -217,17 +246,20 @@ button:active{
 
   z-index:1;
 
-  opacity:0.95;
+  opacity:.95;
+
+  pointer-events:none;
 }
 
-/* SLOT */
+/* =========================
+   SLOT
+========================= */
 
 #slotArea{
   display:flex;
+  justify-content:center;
 
   gap:12px;
-
-  justify-content:center;
 
   margin-top:38px;
 
@@ -238,13 +270,13 @@ button:active{
   width:120px;
   height:180px;
 
+  position:relative;
+
   overflow:hidden;
 
   border:5px solid #111;
 
   background:#fff;
-
-  position:relative;
 
   z-index:2;
 }
@@ -263,7 +295,7 @@ button:active{
   border-top:5px solid #111;
   border-bottom:5px solid #111;
 
-  background:rgba(0,0,0,0.04);
+  background:rgba(0, 0, 0, .04);
 
   pointer-events:none;
 }
@@ -271,9 +303,9 @@ button:active{
 .reel{
   position:absolute;
 
-  width:100%;
-
   top:0;
+
+  width:100%;
 }
 
 .symbol{
@@ -286,29 +318,29 @@ button:active{
 
   border-bottom:2px solid #111;
 
-  white-space:nowrap;
-
-  overflow:hidden;
+  background:#fff;
+  color:#111;
 
   font-size:18px;
 
-  color:#111;
+  white-space:nowrap;
+  overflow:hidden;
 
-  background:#fff;
-
-  transition:0.15s;
+  transition:.15s;
 }
 
 .symbol.hit{
+  color:#e60012;
+
   font-size:28px;
   font-weight:bold;
-
-  color:#e60012;
 
   transform:scale(1.08);
 }
 
-/* COMBO */
+/* =========================
+   COMBO MESSAGE
+========================= */
 
 #comboText{
   height:72px;
@@ -319,42 +351,42 @@ button:active{
   align-items:center;
   justify-content:center;
 
-  font-size:34px;
-
   color:#e60012;
 
+  font-size:34px;
   font-weight:bold;
+  text-align:center;
 
   opacity:0;
 
-  transform:scale(0.85) rotate(-3deg);
+  transform:scale(.85) rotate(-3deg);
 
-  transition:0.22s;
-
-  text-align:center;
+  transition:.22s;
 
   z-index:3;
+
+  pointer-events:none;
 }
 
 #comboText.show{
   opacity:1;
-
   transform:scale(1.12) rotate(-3deg);
 }
 
-/* SPIN BUTTON */
+/* =========================
+   SPIN BUTTON
+========================= */
 
 .buttonArea{
   position:absolute;
 
   left:50%;
-
   bottom:calc(46px + env(safe-area-inset-bottom));
-
-  transform:translateX(-50%);
 
   width:100%;
   max-width:320px;
+
+  transform:translateX(-50%);
 
   z-index:5;
 }
@@ -363,37 +395,34 @@ button:active{
   width:100%;
 }
 
-/* BONUS */
+/* =========================
+   BONUS
+========================= */
 
 #bonusFlash{
   position:absolute;
-
   inset:0;
 
-  background:rgba(255,255,255,0.94);
-
   display:none;
-
   justify-content:center;
   align-items:center;
 
-  z-index:50;
+  background:rgba(255, 255, 255, .94);
 
   overflow:hidden;
+
+  z-index:50;
 
   pointer-events:none;
 }
 
 .bonusMain{
-  font-size:58px;
-
-  line-height:1.25;
-
   color:#e60012;
 
-  text-align:center;
-
+  font-size:58px;
   font-weight:bold;
+  line-height:1.25;
+  text-align:center;
 
   text-shadow:
     3px 3px 0 #111,
@@ -404,98 +433,226 @@ button:active{
 }
 
 @keyframes bonusPop{
-
   0%{
     opacity:0;
-
-    transform:scale(0.15) translateY(50px);
+    transform:scale(.15) translateY(50px);
   }
 
   25%{
     opacity:1;
-
     transform:scale(1.22) translateY(0);
   }
 
   55%{
     opacity:1;
-
     transform:scale(1.04);
   }
 
   100%{
     opacity:0;
-
     transform:scale(1.55);
   }
 }
 
-/* RESULT */
+/* =========================
+   RESULT
+========================= */
+
+#resultScreen{
+  justify-content:flex-start;
+}
 
 #rank{
   margin-top:82px;
-
-  font-size:48px;
-
-  text-align:center;
+  margin-bottom:6px;
 
   color:#e60012;
 
+  font-size:48px;
   font-weight:bold;
-
-  margin-bottom:6px;
+  line-height:1.1;
+  text-align:center;
 }
 
 #rankStars{
-  font-size:34px;
+  margin-bottom:18px;
 
   color:#e60012;
 
+  font-size:34px;
+  line-height:1;
   letter-spacing:8px;
 
-  margin-bottom:22px;
-}
-
-#scoreSummary{
-  font-size:18px;
-
-  margin-bottom:8px;
+  text-align:center;
 }
 
 #finalScore{
-  font-size:72px;
+  margin-bottom:22px;
 
   color:#111;
 
-  margin-bottom:28px;
+  font-size:80px;
+  font-weight:bold;
+  line-height:1;
+
+  text-align:center;
 }
+
+/* 結果ボタン 2×2 */
 
 .resultButtons{
+  width:min(92%, 360px);
+
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+
+  gap:10px;
+
+  margin-top:14px;
+
+  opacity:1;
+  transform:translateY(0);
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+.resultButtons.hidden{
+  opacity:0;
+  transform:translateY(10px);
+
+  pointer-events:none;
+}
+
+.resultButton{
   width:100%;
-  max-width:320px;
+  min-width:0;
+  min-height:56px;
+
+  padding:8px 6px;
 
   display:flex;
-  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 
-  gap:12px;
+  font-size:17px;
+  line-height:1.3;
+  text-align:center;
 }
 
-.resultButtons button{
-  width:100%;
+/* 登録中・登録済み */
 
-  font-size:18px;
+#registerBtn:disabled{
+  background:#eee;
+  color:#666;
 
-  padding:13px 16px;
+  box-shadow:3px 3px 0 #777;
+
+  border-color:#777;
 }
 
-/* SMALL HEIGHT */
+/* =========================
+   TABLET / NARROW WIDTH
+========================= */
 
-@media (max-height: 680px){
+@media (max-width:420px){
+
+  .screen{
+    padding-left:14px;
+    padding-right:14px;
+  }
+
+  #slotArea{
+    width:100%;
+    gap:7px;
+  }
+
+  .reelWindow{
+    width:calc((100vw - 56px) / 3);
+    max-width:116px;
+  }
+
+  .symbol{
+    font-size:17px;
+  }
+
+  .symbol.hit{
+    font-size:25px;
+  }
+}
+
+@media (max-width:360px){
+
+  .topBar{
+    gap:12px;
+    padding-right:108px;
+  }
+
+  #timer,
+  #score{
+    font-size:25px;
+  }
+
+  #backTitleBtn{
+    right:10px;
+
+    padding:7px 8px;
+
+    font-size:12px;
+  }
+
+  #slotArea{
+    gap:5px;
+  }
+
+  .reelWindow{
+    width:calc((100vw - 42px) / 3);
+
+    border-width:4px;
+  }
+
+  .symbol{
+    font-size:15px;
+  }
+
+  .symbol.hit{
+    font-size:22px;
+  }
+
+  #comboText{
+    font-size:29px;
+  }
+
+  .resultButton{
+    min-height:54px;
+
+    font-size:15px;
+  }
+}
+
+/* =========================
+   SMALL HEIGHT
+========================= */
+
+@media (max-height:680px){
 
   .titleImage{
     margin-top:24px;
-
     max-height:34vh;
+  }
+
+  .subtitle{
+    margin-top:16px;
+    margin-bottom:10px;
+
+    font-size:16px;
+  }
+
+  .fictionNote{
+    margin-bottom:18px;
+
+    font-size:11px;
   }
 
   #slotArea{
@@ -510,6 +667,8 @@ button:active{
     height:58px;
 
     margin-top:10px;
+
+    font-size:30px;
   }
 
   .buttonArea{
@@ -518,15 +677,125 @@ button:active{
 
   #rank{
     margin-top:48px;
+
+    font-size:43px;
+  }
+
+  #rankStars{
+    margin-bottom:14px;
+
+    font-size:30px;
   }
 
   #finalScore{
-    font-size:58px;
-
     margin-bottom:18px;
+
+    font-size:66px;
   }
 
   .resultButtons{
-    gap:9px;
+    gap:8px;
+    margin-top:8px;
+  }
+
+  .resultButton{
+    min-height:52px;
+
+    font-size:16px;
+  }
+}
+
+/* =========================
+   VERY SMALL HEIGHT
+========================= */
+
+@media (max-height:580px){
+
+  .titleImage{
+    margin-top:10px;
+    max-height:29vh;
+  }
+
+  .subtitle{
+    margin-top:10px;
+    margin-bottom:8px;
+
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  .fictionNote{
+    margin-bottom:12px;
+
+    font-size:10px;
+    line-height:1.4;
+  }
+
+  #startBtn{
+    padding:11px 16px;
+
+    font-size:17px;
+  }
+
+  .topBar{
+    margin-top:2px;
+    margin-bottom:4px;
+  }
+
+  #slotArea{
+    margin-top:12px;
+  }
+
+  #comboText{
+    height:48px;
+
+    margin-top:4px;
+
+    font-size:26px;
+  }
+
+  .buttonArea{
+    bottom:calc(14px + env(safe-area-inset-bottom));
+
+    max-width:290px;
+  }
+
+  #spinBtn{
+    padding:11px 16px;
+
+    font-size:18px;
+  }
+
+  #rank{
+    margin-top:26px;
+    margin-bottom:4px;
+
+    font-size:38px;
+  }
+
+  #rankStars{
+    margin-bottom:10px;
+
+    font-size:27px;
+  }
+
+  #finalScore{
+    margin-bottom:12px;
+
+    font-size:58px;
+  }
+
+  .resultButtons{
+    gap:7px;
+
+    margin-top:4px;
+  }
+
+  .resultButton{
+    min-height:47px;
+
+    padding:6px 4px;
+
+    font-size:14px;
   }
 }

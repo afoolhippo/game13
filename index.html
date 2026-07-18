@@ -3,15 +3,22 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
   <title>ジャニー メリー ジュリー</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div id="app">
 
-  <!-- TITLE -->
+  <!-- タイトル画面 -->
   <div id="titleScreen" class="screen active">
 
     <img
@@ -27,7 +34,7 @@
     </p>
 
     <p class="fictionNote">
-      ※ゲームに登場するキャラクター・名称は架空のものであり、
+      ※ゲームに登場するキャラクター・名称は架空のものであり、<br>
       実在の人物・団体とは関係ありません。
     </p>
 
@@ -37,7 +44,8 @@
 
   </div>
 
-  <!-- GAME -->
+
+  <!-- ゲーム画面 -->
   <div id="gameScreen" class="screen">
 
     <div id="movingBg"></div>
@@ -96,7 +104,8 @@
 
   </div>
 
-  <!-- RESULT -->
+
+  <!-- 結果画面 -->
   <div id="resultScreen" class="screen">
 
     <h2 id="rank">
@@ -107,25 +116,40 @@
       ☆☆★
     </div>
 
-    <p id="scoreSummary">
-      スコア 0
-    </p>
-
     <div id="finalScore">
       0
     </div>
 
-    <div class="resultButtons">
+    <div
+      id="resultButtons"
+      class="resultButtons hidden"
+    >
 
-      <button id="shareBtn">
+      <button
+        id="shareBtn"
+        class="resultButton"
+      >
         Xでシェア
       </button>
 
-      <button id="retryBtn">
+      <button
+        id="registerBtn"
+        class="resultButton"
+      >
+        記録を登録
+      </button>
+
+      <button
+        id="retryBtn"
+        class="resultButton"
+      >
         もう1回遊ぶ
       </button>
 
-      <button id="homeBtn">
+      <button
+        id="homeBtn"
+        class="resultButton"
+      >
         カバゲーセンへ
       </button>
 
@@ -135,13 +159,42 @@
 
 </div>
 
-<audio id="verseBgm" src="verse.mp3" loop></audio>
-<audio id="chorusBgm" src="chorus.mp3"></audio>
 
-<audio id="comboSe" src="combo.mp3"></audio>
-<audio id="bonusSe" src="bonus.mp3"></audio>
-<audio id="badSe" src="bad.mp3"></audio>
+<!-- BGM -->
+<audio
+  id="verseBgm"
+  src="verse.mp3"
+  loop
+></audio>
 
-<script src="game.js"></script>
+<audio
+  id="chorusBgm"
+  src="chorus.mp3"
+></audio>
+
+
+<!-- 効果音 -->
+<audio
+  id="comboSe"
+  src="combo.mp3"
+></audio>
+
+<audio
+  id="bonusSe"
+  src="bonus.mp3"
+></audio>
+
+<audio
+  id="badSe"
+  src="bad.mp3"
+></audio>
+
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- キャッシュ対策 -->
+<script src="game.js?v=20260718-1"></script>
+
 </body>
 </html>
